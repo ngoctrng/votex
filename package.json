@@ -1,0 +1,9 @@
+{
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  },
+  "scripts": {
+    "tailwind": "tailwindcss -m -i tailwind/input.css -o resources/public/css/app.css",
+    "tailwind:watch": "tailwindcss -i tailwind/input.css -o resources/public/css/app.css --watch"
+  }
+}

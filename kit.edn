@@ -1,0 +1,8 @@
+{:full-name "fcc/votex"
+ :ns-name   "fcc.votex"
+ :sanitized "fcc/votex"
+ :name      "votex"
+ :modules   {:root         "modules"
+             :repositories [{:url  "https://github.com/kit-clj/modules.git"
+                             :tag  "master"
+                             :name "kit-modules"}]}}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- =========== Main Content =========== -->
+<main>
+    <!-- Hero Section -->
+    <section class="text-center py-20 px-6 bg-white">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900">Create, Share, and Vote on Polls</h1>
+            <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">
+                Instantly create polls for any question. Get opinions, make decisions, and see results in real-time.
+            </p>
+            <div class="mt-8 flex justify-center">
+                <a href="/polls/new" class="inline-block bg-indigo-600 text-white font-bold text-lg px-8 py-3 rounded-lg hover:bg-indigo-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    Create Your First Poll
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Polls List Section -->
+    <section class="container mx-auto px-6 py-16">
+        <h2 class="text-3xl font-bold text-center mb-10">Active Polls</h2>
+
+        <!-- Polls Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Poll Card 1 (Example) -->
+            <div class="bg-white rounded-lg shadow-md p-6 border border-slate-200 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                <p class="text-sm text-slate-500 mb-2">Created by User123</p>
+                <h3 class="text-xl font-semibold mb-4 text-slate-800">What's the best framework for frontend development?</h3>
+                <div class="space-y-2 text-slate-600">
+                    <span class="flex items-center">
+                        <svg class="w-4 h-4 mr-2 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        React
+                    </span>
+                    <span class="flex items-center">
+                        <svg class="w-4 h-4 mr-2 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Vue.js
+                    </span>
+                    <span class="flex items-center">
+                        <svg class="w-4 h-4 mr-2 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Angular
+                    </span>
+                </div>
+                <a href="/poll/1" class="inline-block mt-6 font-semibold text-indigo-600 hover:text-indigo-800">View & Vote →</a>
+            </div>
+
+            <!-- Poll Card 2 (Example) -->
+            <div class="bg-white rounded-lg shadow-md p-6 border border-slate-200 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                <p class="text-sm text-slate-500 mb-2">Created by Jane_Doe</p>
+                <h3 class="text-xl font-semibold mb-4 text-slate-800">Which cloud provider do you prefer for personal projects?</h3>
+                <p class="text-slate-600">4 options available.</p>
+                <a href="/poll/2" class="inline-block mt-6 font-semibold text-indigo-600 hover:text-indigo-800">View & Vote →</a>
+            </div>
+
+            <!-- Poll Card 3 (Example) -->
+            <div class="bg-white rounded-lg shadow-md p-6 border border-slate-200 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                <p class="text-sm text-slate-500 mb-2">Created by TestUser</p>
+                <h3 class="text-xl font-semibold mb-4 text-slate-800">Tabs or Spaces for indentation?</h3>
+                <p class="text-slate-600">The eternal debate. 2 options.</p>
+                <a href="/poll/3" class="inline-block mt-6 font-semibold text-indigo-600 hover:text-indigo-800">View & Vote →</a>
+            </div>
+
+            <!-- Add more poll cards here dynamically from your backend -->
+
+        </div>
+    </section>
+</main>
+
+{% include "footer.html" %}
+
+{% endblock %}
+

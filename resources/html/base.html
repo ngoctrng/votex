@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Votex - Voting App</title>
+	<link href="/css/app.css" rel="stylesheet">
+	<script src="https://code.jquery.com/jquery-3.7.1.slim.min.js"
+		integrity="sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8=" crossorigin="anonymous"></script>
+	<script src="/js/app.js" defer></script>
+</head>
+
+<body class="bg-slate-50 font-sans text-slate-900 min-h-screen">
+	<!-- =========== Navigation Bar =========== -->
+	<header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200">
+		<nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+			<!-- Logo -->
+			<a href="/" class="text-2xl font-bold text-indigo-600">Votex</a>
+
+			{% if user %}
+			<div class="flex items-center space-x-6">
+				<div>Hello, {{user.username}}</div>
+				<a href="/my-polls" class="text-slate-600 font-medium hover:text-indigo-600 transition-colors">My Polls</a>
+				<a href="/polls/new"
+					class="text-slate-600 font-medium hover:text-indigo-600 transition-colors">
+					Create Poll
+				</a>
+				<a href="/logout" class="text-slate-600 font-medium hover:text-indigo-600 transition-colors">Logout</a>
+			</div>
+			{% else %}
+			<div class="flex items-center space-x-4">
+				<a href="/login" class="text-slate-600 font-medium hover:text-indigo-600 transition-colors">
+					Log In
+				</a>
+				<a href="/signup"
+					class="bg-indigo-600 text-white font-semibold px-4 py-2 rounded-md hover:bg-indigo-700 transition-colors shadow-sm">
+					Sign Up
+				</a>
+			</div>
+			{% endif %}
+
+
+		</nav>
+	</header>
+
+	{% block content %}{% endblock %}
+
+</body>
+
+</html>

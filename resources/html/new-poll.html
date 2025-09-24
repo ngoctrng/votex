@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- =========== Main Content =========== -->
+<main>
+	<section class="container mx-auto px-6 py-12 md:py-16">
+		<!-- Form Card -->
+		<div class="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-lg border border-slate-200">
+
+			<!-- Form Header -->
+			<div class="mb-8">
+				<h1 class="text-3xl font-bold text-slate-800">Create a New Poll</h1>
+				<p class="mt-2 text-slate-600">Fill out the details below to publish your poll.</p>
+			</div>
+
+			<!-- Add your form's 'action' and 'method' attributes here -->
+			<form id="create-poll-form" action="/polls" method="POST" class="space-y-6">
+
+				<!-- Poll Question/Title -->
+				<div>
+					<label for="poll-question" class="block text-lg font-semibold text-slate-700">Your Question</label>
+					<div class="mt-2">
+						<input type="text" name="question" id="poll-question"
+							class="w-full px-4 py-3 border border-slate-300 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-lg"
+							placeholder="E.g., What is your favorite season?" required>
+					</div>
+				</div>
+
+				<!-- Poll Options -->
+				<div>
+					<label class="block text-lg font-semibold text-slate-700">Poll Options</label>
+					<p class="text-sm text-slate-500 mb-4">Provide at least two options.</p>
+
+					<!-- Container for dynamic options -->
+					<div id="poll-options-container" class="space-y-4">
+
+						<!-- Option 1 (Static) -->
+						<div class="flex items-center space-x-2">
+							<input type="text" name="options[]"
+								class="flex-grow mb-2 px-3 py-2 border border-slate-300 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+								placeholder="Option 1" required>
+							<!-- The first two remove buttons can be hidden or disabled -->
+							<button type="button" class="p-2 text-slate-400 cursor-not-allowed opacity-50" disabled>
+								<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+									<path fill-rule="evenodd"
+										d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z"
+										clip-rule="evenodd"></path>
+								</svg>
+							</button>
+						</div>
+
+						<!-- Option 2 (Static) -->
+						<div class="flex items-center space-x-2">
+							<input type="text" name="options[]"
+								class="flex-grow mb-2 px-3 py-2 border border-slate-300 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+								placeholder="Option 2" required>
+							<button type="button" class="p-2 text-slate-400 cursor-not-allowed opacity-50" disabled>
+								<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+									<path fill-rule="evenodd"
+										d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z"
+										clip-rule="evenodd"></path>
+								</svg>
+							</button>
+						</div>
+
+						<!-- JavaScript will add new option inputs here -->
+
+					</div>
+
+					<!-- Add Option Button -->
+					<div class="mt-4">
+						<button type="button" id="add-option-btn"
+							class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-indigo-700 bg-indigo-100 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors">
+							<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+								xmlns="http://www.w3.org/2000/svg">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6">
+								</path>
+							</svg>
+							Add Option
+						</button>
+					</div>
+				</div>
+
+				<!-- Form Submission -->
+				<div class="border-t border-slate-200 mt-8 pt-6">
+					<div class="flex justify-end">
+						<button type="submit"
+							class="w-full sm:w-auto inline-flex justify-center items-center px-8 py-3 border border-transparent text-base font-semibold rounded-lg shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transform hover:scale-105 transition-all">
+							Create Poll
+						</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</section>
+</main>
+{% endblock %}
