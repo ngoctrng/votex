@@ -4,6 +4,7 @@
 <!-- =========== Main Content =========== -->
 <main>
 	<section class="container mx-auto px-6 py-12 md:py-16">
+
 		<!-- Form Card -->
 		<div class="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-lg border border-slate-200">
 
@@ -13,14 +14,20 @@
 				<p class="mt-2 text-slate-600">Fill out the details below to publish your poll.</p>
 			</div>
 
+			{% if flash %}
+			<div class="w-full px-3 py-2 mt-8 text-center">
+				<p class="text-red-600 text-sm">{{flash}}</p>
+			</div>
+			{% endif %}
+
 			<!-- Add your form's 'action' and 'method' attributes here -->
-			<form id="create-poll-form" action="/polls" method="POST" class="space-y-6">
+			<form id="create-poll-form" action="/polls/create" method="POST" class="space-y-6">
 
 				<!-- Poll Question/Title -->
 				<div>
 					<label for="poll-question" class="block text-lg font-semibold text-slate-700">Your Question</label>
 					<div class="mt-2">
-						<input type="text" name="question" id="poll-question"
+						<input type="text" name="question-text" id="poll-question"
 							class="w-full px-4 py-3 border border-slate-300 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-lg"
 							placeholder="E.g., What is your favorite season?" required>
 					</div>
@@ -80,6 +87,8 @@
 						</button>
 					</div>
 				</div>
+
+				{% csrf-field %}
 
 				<!-- Form Submission -->
 				<div class="border-t border-slate-200 mt-8 pt-6">

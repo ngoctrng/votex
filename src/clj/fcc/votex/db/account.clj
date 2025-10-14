@@ -3,7 +3,8 @@
 
 (defn save-user!
   [db user]
-  (sql/insert! db :users user))
+  (sql/insert! db :users user)
+  :ok)
 
 (defn get-user-by
   [db params]

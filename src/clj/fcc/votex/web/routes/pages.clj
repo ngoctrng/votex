@@ -8,8 +8,7 @@
    [ring.middleware.anti-forgery :refer [wrap-anti-forgery]]
    [fcc.votex.web.middleware.auth :as auth]
    [fcc.votex.web.controllers.session :as s]
-   [fcc.votex.web.controllers.poll :as p]
-   [clojure.tools.logging :as log]))
+   [fcc.votex.web.controllers.poll :as p]))
 
 (defn wrap-page-defaults []
   (let [error-page (layout/error-page
@@ -18,7 +17,6 @@
     #(wrap-anti-forgery % {:error-response error-page})))
 
 (defn home [request]
-  (log/info (:identity request))
   (layout/render request "home.html"))
 
 ;; Routes
@@ -29,7 +27,9 @@
    ["/signup" {:get s/signup-view
                :post (s/signup opts)}]
    ["/logout" {:get s/logout}]
-   ["/polls/new" {:get (auth/wrap-restricted p/new)}]])
+   ["/polls" {:middleware [auth/wrap-restricted]}
+    ["/new" {:get p/new}]
+    ["/create" {:post (p/create opts)}]]])
 
 (defn route-data
   [opts]
