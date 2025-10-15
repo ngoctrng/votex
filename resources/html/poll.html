@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main>
+  <section class="container mx-auto px-6 py-12 md:py-16">
+    <div class="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-lg border border-slate-200">
+      <!-- Poll Header -->
+      <div class="mb-8">
+        <h1 class="text-3xl font-bold text-slate-800">{{ poll.question-text }}</h1>
+        <p class="mt-2 text-slate-600">Vote for your favorite option below.</p>
+      </div>
+
+      {% if flash %}
+      <div class="w-full px-3 py-2 mb-6 text-center">
+        <p class="text-red-600 text-sm">{{ flash }}</p>
+      </div>
+      {% endif %}
+
+      <!-- Poll Options Form -->
+      <form action="/polls/vote/{{ poll.id }}" method="POST" class="space-y-6">
+        <div class="space-y-4">
+          {% for option in poll.options %}
+          <div class="flex items-center">
+            <input id="option-{{ option.id }}" name="option-id" type="radio" value="{{ option.id }}"
+              class="h-4 w-4 text-indigo-600 border-slate-300 focus:ring-indigo-500" required {% if option.voted %}checked{% endif %}>
+            <label for="option-{{ option.id }}" class="ml-3 block text-lg text-slate-700 option-label">
+              {{ option.option-text }}
+            </label>
+            <span class="ml-auto text-slate-400 text-sm">
+              {% if show_results %}{{ option.votes }} votes{% endif %}
+            </span>
+          </div>
+          {% endfor %}
+        </div>
+
+        {% csrf-field %}
+
+        <div class="border-t border-slate-200 mt-8 pt-6 flex justify-end">
+          <button type="submit"
+            class="w-full sm:w-auto inline-flex justify-center items-center px-8 py-3 border border-transparent text-base font-semibold rounded-lg shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transform hover:scale-105 transition-all">
+            Vote
+          </button>
+        </div>
+      </form>
+
+      {% if show_results %}
+      <div class="mt-10">
+        <h2 class="text-xl font-semibold text-slate-800 mb-4">Results</h2>
+        <ul class="space-y-2">
+          {% for option in poll.options %}
+          <li class="flex items-center">
+            <span class="flex-1 text-slate-700">{{ option.text }}</span>
+            <span class="ml-4 text-indigo-600 font-bold">{{ option.votes }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+</main>
+{% endblock %}

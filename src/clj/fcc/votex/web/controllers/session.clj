@@ -36,7 +36,7 @@
         (-> (redirect "/login")
             (assoc :flash "User not found, please try again."))
 
-        (not (hashers/check password (:password_hash user)))
+        (not (hashers/check password (:password-hash user)))
         (-> (redirect "/login")
             (assoc :flash "Invalid password, please try again."))
 

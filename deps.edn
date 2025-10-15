@@ -33,7 +33,8 @@
            luminus/ring-ttl-session           {:mvn/version "0.3.3"}
            hikari-cp/hikari-cp                {:mvn/version "3.3.0"}
            buddy/buddy-hashers                {:mvn/version "2.0.167"}
-           buddy/buddy-auth                   {:mvn/version "3.0.323"}}
+           buddy/buddy-auth                   {:mvn/version "3.0.323"}
+           camel-snake-kebab/camel-snake-kebab {:mvn/version "0.4.3"}}
  :aliases {:build {:deps       {io.github.clojure/tools.build {:mvn/version "0.9.6"}}
                    :ns-default build}
 

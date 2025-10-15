@@ -8,7 +8,7 @@
   [_ db-spec]
   (-> db-spec
       (make-datasource)
-      (jdbc/with-options {:builder-fn rs/as-unqualified-lower-maps})))
+      (jdbc/with-options {:builder-fn rs/as-unqualified-kebab-maps})))
 
 (defmethod ig/halt-key! :db.sql/connection
   [_ datasource]

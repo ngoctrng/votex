@@ -29,7 +29,9 @@
    ["/logout" {:get s/logout}]
    ["/polls" {:middleware [auth/wrap-restricted]}
     ["/new" {:get p/new}]
-    ["/create" {:post (p/create opts)}]]])
+    ["/view/:id" {:get (p/view opts)}]
+    ["/create" {:post (p/create opts)}]
+    ["/vote/:id" {:post (p/vote opts)}]]])
 
 (defn route-data
   [opts]
